@@ -35,6 +35,8 @@ def test_deterministic_architecture_labelled_archives(tmp_path):
             descriptor = json.loads(
                 archive.read("flowsteward_elasticsearch/extension-descriptor.yaml")
             )
+            assert manifest["version"] == descriptor["release_version"]
+            assert a.name == f"flowsteward.elasticsearch-{manifest['version']}-{target}.zip"
             assert "dataset_connector" in manifest["features"]
             host_ids = {
                 "test_connection",
